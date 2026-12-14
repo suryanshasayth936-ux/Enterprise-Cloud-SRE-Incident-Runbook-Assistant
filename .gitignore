@@ -1,0 +1,28 @@
+# Secrets & Environment Files (never commit real API keys)
+.env
+.env.local
+.env.*.local
+!.env.example
+AQ.*
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local Vector Database (rebuilt automatically from PDF)
+chroma_db/
+
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS & Editor Artifacts
+.DS_Store
+.vscode/
+.idea/

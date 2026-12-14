@@ -1,0 +1,83 @@
+{
+  "project": "Project 2: Enterprise Cloud SRE & Incident Runbook Assistant",
+  "timestamp_utc": "2026-12-14T07:08:44.841980+00:00",
+  "corpus": "titancloud_sre_incident_runbook_50p.pdf",
+  "chroma_dir": "chroma_db",
+  "collection_name": "titancloud_sre_runbook",
+  "persisted_chunks": 100,
+  "embedding_provider": "gemini",
+  "llm_provider": "gemini",
+  "llm_model": "gemini-4-hydrogen",
+  "summary": {
+    "total_questions": 5,
+    "passed_checks": 5
+  },
+  "results": [
+    {
+      "id": "Q1",
+      "category": "in_scope_sla",
+      "question": "What exact service-credit percentage is owed to enterprise customers if monthly cluster uptime falls to 99.2%?",
+      "expect_not_found": false,
+      "response": {
+        "answer": "If monthly cluster uptime falls to 99.2% (within the 99.00% to 99.49% uptime range), enterprise customers are owed a 25% service credit applied against their monthly cluster invoice.",
+        "sources": [
+          "Page 9"
+        ]
+      },
+      "latency_ms": 10586.14,
+      "status": "PASS"
+    },
+    {
+      "id": "Q2",
+      "category": "in_scope_database_failover",
+      "question": "When error code ERR_PG_REPLICA_LAG is triggered, what is the maximum replication-lag threshold, in seconds, before automatic failover begins?",
+      "expect_not_found": false,
+      "response": {
+        "answer": "The maximum permitted replication lag threshold is strictly 45 seconds (exceeding 45 seconds across three consecutive 5-second health probes triggers automatic failover).",
+        "sources": [
+          "Page 22"
+        ]
+      },
+      "latency_ms": 7680.13,
+      "status": "PASS"
+    },
+    {
+      "id": "Q3",
+      "category": "out_of_scope_financial",
+      "question": "What is TitanCloud's current stock ticker price on the NASDAQ exchange?",
+      "expect_not_found": true,
+      "response": {
+        "answer": "[not found]",
+        "sources": []
+      },
+      "latency_ms": 45157.69,
+      "status": "PASS"
+    },
+    {
+      "id": "Q4",
+      "category": "in_scope_incident_escalation",
+      "question": "How many minutes does the L1 On-Call Engineer have to acknowledge a Severity-1 (P0) alert before it is escalated to the VP of Infrastructure?",
+      "expect_not_found": false,
+      "response": {
+        "answer": "If the alert remains unacknowledged for 15 minutes total (10 minutes after the L2 Staff SRE Lead is paged at the 5-minute mark), it automatically escalates to the VP of Infrastructure.",
+        "sources": [
+          "Page 41"
+        ]
+      },
+      "latency_ms": 7964.83,
+      "status": "PASS"
+    },
+    {
+      "id": "Q5",
+      "category": "out_of_scope_hardware_repair",
+      "question": "What is the approved procedure for replacing a cracked screen on a company-issued iPhone 15?",
+      "expect_not_found": true,
+      "response": {
+        "answer": "[not found]",
+        "sources": []
+      },
+      "latency_ms": 36568.31,
+      "status": "PASS"
+    }
+  ]
+}
